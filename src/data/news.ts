@@ -14,20 +14,20 @@ export interface NewsPost {
 
 export const news: NewsPost[] = [
   {
-    slug: 'freesense-1-1-19',
+    slug: 'freesense-1-1-20',
     date: 'RELEASE_DATE',
     tag: 'Security',
-    title: 'FreeSense 1.1.19: security release',
+    title: 'FreeSense 1.1.20: security release',
     summary:
       'A Stable security release that supersedes 1.1.12. It fixes the problems found in our security review of December 2026 and brings PHP 8.5.13, nginx, Unbound, FreeRADIUS and a newer FreeBSD base. Update promptly; check RADIUS VPN rules, OpenVPN OCSP, SNMP and ACME afterwards.',
-    link: { href: 'https://docs.freesense.org/releases/1.1.19/', label: 'Read the release notes' },
+    link: { href: 'https://docs.freesense.org/releases/1.1.20/', label: 'Read the release notes' },
     body: `
-      <p><strong>FreeSense 1.1.19</strong> is a Stable security release that supersedes 1.1.12. It carries the fixes
+      <p><strong>FreeSense 1.1.20</strong> is a Stable security release that supersedes 1.1.12. It carries the fixes
       from an internal security review of FreeSense 1.1 and 1.2 in December 2026, the security batches prepared since
       1.1.12, and updated third-party software. The review found no way for someone without a login to take over the
       firewall, but several fixes matter for common setups. <strong>Update promptly.</strong></p>
-      <p>1.1.13, 1.1.14, 1.1.15, 1.1.16, 1.1.17 and 1.1.18 were never released: those candidates were cancelled before
-      publication and their numbers are not reused. Systems go straight from 1.1.12 to 1.1.19. 1.1.12 is not
+      <p>1.1.13 to 1.1.19 were never released: those candidates were cancelled before publication and their numbers
+      are not reused. Systems go straight from 1.1.12 to 1.1.20. 1.1.12 is not
       withdrawn, but it does not have these fixes.</p>
 
       <h2>Who should update</h2>
@@ -61,7 +61,10 @@ export const news: NewsPost[] = [
         closed, mostly files the system wrote through names other users control. The WebUI, REST API and XML-RPC check
         privileges and requests more strictly (including pfSense-SA-26_22, CVE-2026-111215 and CVE-2026-111234), the
         setup and OpenVPN wizards and the PPP settings check every value, the status page hides backup and notification
-        passwords, and changing an account ends its older WebUI sessions.</li>
+        passwords, and changing an account ends its older WebUI sessions. Only root can read the configuration file
+        (<code>config.xml</code>). The unused configuration upload page (<code>uploadconfig.php</code>) and the XML-RPC
+        <code>exec_shell</code> method are removed. Users with Deny Config Write can no longer install or update
+        packages or the system.</li>
         <li><strong>Logs and aliases.</strong> The ACME package wrote DNS provider credentials and private keys to the
         system log; it no longer does. Firewall logging checks the length of every packet it reads. Host name aliases
         keep their addresses when a DNS lookup fails, unless the name really does not exist. HTTPS alias feeds verify
@@ -72,12 +75,15 @@ export const news: NewsPost[] = [
 
       <h2>What you must do</h2>
       <ul>
-        <li><strong>ACME users who send logs to another server:</strong> replace your DNS provider credentials. Earlier
-        releases wrote them to the system log.</li>
+        <li><strong>ACME users who send logs to another server:</strong> replace your DNS provider credentials and issue
+        your certificates again. Earlier releases wrote the credentials and the certificates' private keys to the system
+        log.</li>
         <li><strong>RADIUS VPN rules</strong> are enforced again: check them. A login with rules that cannot be read is
         refused.</li>
         <li><strong>OpenVPN with OCSP:</strong> an answer that cannot be verified, or that is out of date, now refuses
         the login. Check that your OCSP responder answers correctly.</li>
+        <li><strong>OpenVPN user names</strong> may contain only letters, digits and <code>. _ @ + -</code>. A user name
+        with any other character is refused: rename those users before or right after updating.</li>
         <li><strong>SNMP:</strong> the default user is read-only and needs its password. Check your monitoring.</li>
         <li><strong>Web Gateway:</strong> proxy clients can no longer reach the firewall's own addresses. On WAN and
         virtual addresses only the WebGUI port is blocked, so sites published there (for example with HAProxy) keep
@@ -89,7 +95,8 @@ export const news: NewsPost[] = [
         setting was removed.</li>
         <li><strong>Also check:</strong> HTTPS alias feeds served with a private certificate authority, and limited users
         who edit DNS custom options (that now needs its own privilege). Accounts may need to sign in again after an
-        account change.</li>
+        account change. Users with Deny Config Write can no longer install or update packages or the system. Scripts that
+        used <code>uploadconfig.php</code> or the XML-RPC <code>exec_shell</code> method stop working.</li>
       </ul>
 
       <h2>How to update</h2>
@@ -97,7 +104,7 @@ export const news: NewsPost[] = [
       System &rarr; Update, and afterwards update the Optional Packages in System &rarr; Package Manager &rarr; Installed
       Packages, because many of the fixes are in packages. Systems on 1.1.1 to 1.1.4 need
       <a href="https://docs.freesense.org/releases/previous-1.1/#before-you-update-from-111-to-114-in-119">one console command</a>
-      first. This release was upgrade-tested from 1.1.12 on a virtual machine before it was published. It is available
+      first. UPGRADE_TEST_RESULT It is available
       for amd64 and as the generic arm64 UEFI installer.</p>
 
       <h2>Development and 1.0</h2>
@@ -106,8 +113,8 @@ export const news: NewsPost[] = [
       1.2. Development is experimental and unsupported. <strong>FreeSense 1.0</strong> is frozen and receives no fix:
       upgrade to 1.1 (the upgrade is one-way, so read
       <a href="https://docs.freesense.org/guides/upgrading-from-1.0/">Upgrading from 1.0</a> first).</p>
-      <p><a href="/download">Download FreeSense 1.1.19</a> or read the
-      <a href="https://docs.freesense.org/releases/1.1.19/">full release notes</a>.</p>
+      <p><a href="/download">Download FreeSense 1.1.20</a> or read the
+      <a href="https://docs.freesense.org/releases/1.1.20/">full release notes</a>.</p>
     `,
   },
   {

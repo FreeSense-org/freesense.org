@@ -14,13 +14,110 @@ export interface NewsPost {
 
 export const news: NewsPost[] = [
   {
+    slug: 'freesense-1-1-19',
+    date: 'RELEASE_DATE',
+    tag: 'Security',
+    title: 'FreeSense 1.1.19: security release',
+    summary:
+      'A Stable security release that supersedes 1.1.12. It fixes the problems found in our security review of December 2026 and brings PHP 8.5.13, nginx, Unbound, FreeRADIUS and a newer FreeBSD base. Update promptly; check RADIUS VPN rules, OpenVPN OCSP, SNMP and ACME afterwards.',
+    link: { href: 'https://docs.freesense.org/releases/1.1.19/', label: 'Read the release notes' },
+    body: `
+      <p><strong>FreeSense 1.1.19</strong> is a Stable security release that supersedes 1.1.12. It carries the fixes
+      from an internal security review of FreeSense 1.1 and 1.2 in December 2026, the security batches prepared since
+      1.1.12, and updated third-party software. The review found no way for someone without a login to take over the
+      firewall, but several fixes matter for common setups. <strong>Update promptly.</strong></p>
+      <p>1.1.13, 1.1.14, 1.1.15, 1.1.16, 1.1.17 and 1.1.18 were never released: those candidates were cancelled before
+      publication and their numbers are not reused. Systems go straight from 1.1.12 to 1.1.19. 1.1.12 is not
+      withdrawn, but it does not have these fixes.</p>
+
+      <h2>Who should update</h2>
+      <p>Every system on Stable 1.1. It matters most if you use any of these:</p>
+      <ul>
+        <li>per-user VPN firewall rules from a RADIUS server, or OCSP checks for OpenVPN;</li>
+        <li>the SNMP, Web Gateway (Squid proxy), HAProxy, Suricata, ACME or FreeRADIUS packages;</li>
+        <li>captive portal vouchers;</li>
+        <li>local accounts or limited WebUI users that are not full administrators.</li>
+      </ul>
+
+      <h2>What is fixed, most serious first</h2>
+      <ul>
+        <li><strong>VPN access rules.</strong> Per-user firewall rules sent by a RADIUS server (Cisco-AVPair ACLs for
+        OpenVPN and IPsec) were silently not applied, so VPN users were not limited as intended. They are applied again,
+        and a login whose rules cannot be read is refused. OpenVPN accepted an OCSP answer that was not verified or not
+        current; it now accepts only a verified, current "good" answer.</li>
+        <li><strong>Services on the network.</strong> The SNMP package's default user had write access without a
+        password; it is now read-only and needs its password. Web Gateway proxy users could reach services on the
+        firewall itself and its own LAN-side pages; that is now blocked. A captive portal voucher could be counted
+        again and again for unlimited time; it now counts once per login. FreeRADIUS 3.2.11 fixes a critical flaw in
+        EAP-TTLS that needed no login.</li>
+        <li><strong>Third-party software.</strong> PHP 8.5.13 (the PHP security release of 19 November, with fixes for
+        remote code execution and PHP-FPM problems), nginx 1.30.9, Unbound 1.26.3, Symfony 8.2.2, Expat 2.10,
+        phpseclib, Suricata 8.0.8 and HAProxy 3.4.9. On arm64, strongSwan 6.2.0, OpenVPN 2.7.10 and syslog-ng 4.13.0
+        catch up with amd64. The newer FreeBSD 16 snapshot includes the FreeBSD advisories up to FreeBSD-SA-26:104.</li>
+        <li><strong>Script in an administrator's browser.</strong> The HAProxy statistics page and the Suricata alert
+        and file pages could show values sent by outside visitors or network traffic without escaping them. They are
+        escaped now, as are the captive portal's default logout page and redirect address.</li>
+        <li><strong>Local accounts and limited WebUI users.</strong> Several ways for a local account to gain root were
+        closed, mostly files the system wrote through names other users control. The WebUI, REST API and XML-RPC check
+        privileges and requests more strictly (including pfSense-SA-26_22, CVE-2026-111215 and CVE-2026-111234), the
+        setup and OpenVPN wizards and the PPP settings check every value, the status page hides backup and notification
+        passwords, and changing an account ends its older WebUI sessions.</li>
+        <li><strong>Logs and aliases.</strong> The ACME package wrote DNS provider credentials and private keys to the
+        system log; it no longer does. Firewall logging checks the length of every packet it reads. Host name aliases
+        keep their addresses when a DNS lookup fails, unless the name really does not exist. HTTPS alias feeds verify
+        the server's certificate.</li>
+      </ul>
+      <p>Which advisories apply to each release is listed on
+      <a href="https://security.freesense.org/all/?version=1.1" rel="noopener">security.freesense.org</a>.</p>
+
+      <h2>What you must do</h2>
+      <ul>
+        <li><strong>ACME users who send logs to another server:</strong> replace your DNS provider credentials. Earlier
+        releases wrote them to the system log.</li>
+        <li><strong>RADIUS VPN rules</strong> are enforced again: check them. A login with rules that cannot be read is
+        refused.</li>
+        <li><strong>OpenVPN with OCSP:</strong> an answer that cannot be verified, or that is out of date, now refuses
+        the login. Check that your OCSP responder answers correctly.</li>
+        <li><strong>SNMP:</strong> the default user is read-only and needs its password. Check your monitoring.</li>
+        <li><strong>Web Gateway:</strong> proxy clients can no longer reach the firewall's own addresses. On WAN and
+        virtual addresses only the WebGUI port is blocked, so sites published there (for example with HAProxy) keep
+        working. To allow the firewall itself, add its name or address to the "always allowed" domains.</li>
+        <li><strong>OpenVPN client export:</strong> the Windows installers are 2.7.10 and need Windows 10 or later; the
+        old 2.4.12 installers for Windows 7 and 8 are gone. Configuration files for older clients can still be
+        exported.</li>
+        <li><strong>FreeRADIUS:</strong> 3.2.11 no longer supports Microsoft Statement of Health (SoH), so that EAP
+        setting was removed.</li>
+        <li><strong>Also check:</strong> HTTPS alias feeds served with a private certificate authority, and limited users
+        who edit DNS custom options (that now needs its own privilege). Accounts may need to sign in again after an
+        account change.</li>
+      </ul>
+
+      <h2>How to update</h2>
+      <p>Before updating, export a configuration backup and keep console access, as for every release. Then update from
+      System &rarr; Update, and afterwards update the Optional Packages in System &rarr; Package Manager &rarr; Installed
+      Packages, because many of the fixes are in packages. Systems on 1.1.1 to 1.1.4 need
+      <a href="https://docs.freesense.org/releases/previous-1.1/#before-you-update-from-111-to-114-in-119">one console command</a>
+      first. This release was upgrade-tested from 1.1.12 on a virtual machine before it was published. It is available
+      for amd64 and as the generic arm64 UEFI installer.</p>
+
+      <h2>Development and 1.0</h2>
+      <p><strong>Development 1.2</strong> already has these fixes in build 1.2.0-dev.20261216.1797490240; syslog-ng
+      4.13.0 on arm64 follows in a later nightly build. It also fixes problems in FreeSense Fleet that only exist on
+      1.2. Development is experimental and unsupported. <strong>FreeSense 1.0</strong> is frozen and receives no fix:
+      upgrade to 1.1 (the upgrade is one-way, so read
+      <a href="https://docs.freesense.org/guides/upgrading-from-1.0/">Upgrading from 1.0</a> first).</p>
+      <p><a href="/download">Download FreeSense 1.1.19</a> or read the
+      <a href="https://docs.freesense.org/releases/1.1.19/">full release notes</a>.</p>
+    `,
+  },
+  {
     slug: 'freesense-1-1-12',
     date: '2026-11-01',
     tag: 'Release',
     title: 'FreeSense 1.1.12: a two-row top bar, a notifications panel and package fixes',
     summary:
       'A Stable patch that supersedes 1.1.11. The menu moves to its own row and pages are 1200 px wide by default, the bell gets a notifications panel, the WebUI is hardened, and Telegraf, ThreatShield and CrowdSec work as they should. Nothing to do first.',
-    link: { href: 'https://docs.freesense.org/releases/1.1.12/', label: 'Read the release notes' },
+    link: { href: 'https://docs.freesense.org/releases/previous-1.1/#freesense-1112', label: 'Read the release notes' },
     body: `
       <p><strong>FreeSense 1.1.12</strong> is a Stable patch that supersedes 1.1.11. Nothing is urgent and nothing has to be done
       first: it is a normal update from System &rarr; Update.</p>
@@ -48,7 +145,7 @@ export const news: NewsPost[] = [
       <a href="https://docs.freesense.org/releases/previous-1.1/#before-you-update-from-111-to-114-in-119">one console command</a>
       first. This release was upgrade-tested from 1.1.11 on a virtual machine before it was published.</p>
       <p><a href="/download">Download FreeSense 1.1.12</a> or read the
-      <a href="https://docs.freesense.org/releases/1.1.12/">full release notes</a>.</p>
+      <a href="https://docs.freesense.org/releases/previous-1.1/#freesense-1112">full release notes</a>.</p>
     `,
   },
   {

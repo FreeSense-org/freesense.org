@@ -694,3 +694,29 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .link-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .fs-footer .link-btn { color: var(--fs-muted); }
 .fs-footer .link-btn:hover { color: var(--fs-text); }
+
+/* FreeSense 2.0 page: a three-step chain and the live build list (src/scripts/v2-download.js). */
+.chain.chain-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chain.chain-3::before, .chain.chain-3 .fill { left: 16.666%; }
+.chain.chain-3::before { right: 16.666%; }
+.chain.chain-3.on .fill { width: 66.666%; }
+.v2-build { padding: clamp(16px, 2.6vw, 28px); border: 1px solid var(--fs-line-2); border-radius: 18px; background: var(--fs-surface); }
+.v2-build-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.2rem; }
+.v2-build-id { font-family: var(--font-mono); font-size: clamp(1.05rem, 2.4vw, 1.35rem); margin: .3rem 0 .2rem; overflow-wrap: anywhere; }
+.v2-build-date { color: var(--fs-muted); margin: 0; font-size: .9rem; }
+.v2-build-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.v2-group { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--fs-dim); margin: 1.3rem 0 .5rem; }
+.v2-files { list-style: none; margin: 0; padding: 0; border: 1px solid var(--fs-line); border-radius: 12px; }
+.v2-file { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .4rem 1.2rem; align-items: center; padding: .75rem 1rem; }
+.v2-file + .v2-file { border-top: 1px solid var(--fs-line); }
+.v2-file-main { display: flex; flex-direction: column; min-width: 0; }
+.v2-file-link { color: var(--fs-text); font-weight: 600; text-decoration: none; }
+.v2-file-link:hover, .v2-file-link:focus-visible { color: var(--fs-orange-text); text-decoration: underline; text-underline-offset: 3px; }
+.v2-file-meta { color: var(--fs-muted); font-size: .82rem; overflow-wrap: anywhere; }
+.v2-sha { font-family: var(--font-mono); font-size: .74rem; color: var(--fs-dim); overflow-wrap: anywhere; user-select: all; }
+.v2-verify { color: var(--fs-muted); font-size: .86rem; margin: 1.2rem 0 0; }
+@media (max-width: 760px) {
+  .chain.chain-3 { grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .chain.chain-3::before, .chain.chain-3 .fill { display: none; }
+  .v2-file { grid-template-columns: 1fr; }
+}

@@ -66,3 +66,34 @@ for channel in stable devel; do
       ;;
   esac
 done
+
+# FreeSense 2.0 Development: /releases/2.0-devel.json passes on the builder's pointer unchanged.
+canonical="https://downloads.freesense.org/v2/releases/devel/latest.json"
+public="${website}/releases/2.0-devel.json?verify=${GITHUB_RUN_ID:-local}-v2"
+canonical_status=$(curl --silent --show-error --location --max-time 30 \
+  --output "${work}/v2.canonical.json" --write-out '%{http_code}' "${canonical}")
+public_status=$(curl --silent --show-error --location --max-time 30 \
+  --output "${work}/v2.public.json" --write-out '%{http_code}' "${public}")
+case "${canonical_status}:${public_status}" in
+  200:200)
+    jq -e '.schema == "freesense.v2-latest/v1" and .files[0].kind == "installer"' \
+      "${work}/v2.canonical.json" >/dev/null || {
+        echo "2.0 canonical pointer has an invalid schema" >&2
+        exit 1
+      }
+    diff <(jq -S . "${work}/v2.canonical.json") <(jq -S . "${work}/v2.public.json") || {
+      echo "2.0 website response differs from the canonical pointer" >&2
+      exit 1
+    }
+    ;;
+  404:404)
+    jq -e '.error == "2.0 development build is not published"' "${work}/v2.public.json" >/dev/null || {
+      echo "2.0 website 404 is not the release Function response" >&2
+      exit 1
+    }
+    ;;
+  *)
+    echo "2.0 release mismatch: canonical=${canonical_status}, website=${public_status}" >&2
+    exit 1
+    ;;
+esac

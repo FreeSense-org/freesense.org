@@ -14,6 +14,65 @@ export interface NewsPost {
 
 export const news: NewsPost[] = [
   {
+    slug: 'freesense-2-0-development',
+    date: '2026-12-18',
+    tag: 'Development',
+    title: 'FreeSense 2.0 Development: the next FreeSense, built in the open',
+    summary:
+      'FreeSense 2.0 rebuilds FreeSense on a new core: our own code on PHP 8.6 and FreeBSD 16, with signed updates in layers. Experimental amd64 builds, with installer ISO and cloud images, are published automatically after every change.',
+    link: { href: '/2.0/', label: 'Download a 2.0 build' },
+    body: `
+      <p>Today we open <strong>FreeSense 2.0</strong> to everyone who wants to try it. 2.0 is not a feature release on top
+      of 1.2: it rebuilds FreeSense on a new core. The goal is the firewall you know from 1.2, with the same settings and
+      pages, on foundations that are easier to verify, test and maintain.</p>
+
+      <h2>Why a 2.0</h2>
+      <p>FreeSense grew out of a large inherited code base. 2.0 replaces it step by step with our own code: focused
+      classes with strict types on PHP 8.6, each part written so that we can explain and test it. The credits for the
+      work FreeSense builds on stay in place.</p>
+
+      <h2>What is new</h2>
+      <ul>
+        <li><strong>FreeBSD 16, pinned.</strong> Built from a pinned FreeBSD 16 base package set with our own kernel
+        configuration. Every build records the sources it was made from.</li>
+        <li><strong>Signed updates in layers.</strong> Base (FreeBSD), System and Optional Packages are separate, signed
+        repositories. Release manifests and update channels are signed and checked against a trust root that ships in
+        the image.</li>
+        <li><strong>Check before apply.</strong> Every firewall rule set is parsed by pf before it is applied, and the last
+        confirmed policy can be restored.</li>
+        <li><strong>A new installer and console</strong>, with UFS or ZFS, and a console that shows interfaces, routes
+        and addresses at a glance.</li>
+        <li><strong>Configuration import from 1.2.</strong> A Development 1.2 backup can be imported. Anything 2.0 cannot
+        carry over is listed before you decide; nothing changes silently.</li>
+      </ul>
+
+      <h2>A new build after every change</h2>
+      <p>When the 2.0 sources change, the builder builds the System, the Optional Packages, the installer ISO and the
+      cloud images (UFS and ZFS, as raw, QCOW2 and VMDK disks) in the evening, boots each image in a test VM, signs the
+      result and publishes it. The <a href="/2.0/">FreeSense 2.0 page</a> always offers the newest build with its SHA-256
+      checksums and the list of changes. Without a change there is no new build.</p>
+
+      <h2>What to expect</h2>
+      <ul>
+        <li><strong>Experimental and unsupported.</strong> Features of 1.2 are still being carried over, and a build can
+        break things. Use a lab or a virtual machine, not your production network.</li>
+        <li><strong>amd64 only</strong> for now.</li>
+        <li><strong>Install fresh.</strong> There is no in-place upgrade from 1.1 or 1.2 to 2.0, and 1.1 and 1.2 systems
+        are never offered 2.0 as an update.</li>
+      </ul>
+
+      <h2>Nothing changes for 1.1 and 1.2</h2>
+      <p><strong>Stable 1.1 stays the supported line</strong> and keeps its security updates, such as
+      <a href="/news/freesense-1-1-21/">1.1.21</a>. Development 1.2 keeps its nightly builds. Both are built and
+      published exactly as before.</p>
+
+      <h2>Tell us what you find</h2>
+      <p>Report problems with the build ID from the 2.0 page as an issue on
+      <a href="https://github.com/FreeSense-org/freesense/issues">GitHub</a>. Security problems go to the
+      <a href="https://security.freesense.org">security site</a>, not to a public issue.</p>
+    `,
+  },
+  {
     slug: 'freesense-1-1-21',
     date: '2026-12-18',
     tag: 'Security',

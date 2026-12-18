@@ -19,3 +19,10 @@ test('release feed verifier recognizes UFS and ZFS bundle artifacts', async () =
     assert.ok(source.includes(tuple), `missing artifact tuple ${tuple}`);
   }
 });
+
+test('release feed verifier also compares the 2.0 Development pointer', async () => {
+  const source = await readFile(verifier, 'utf8');
+  assert.match(source, /downloads\.freesense\.org\/v2\/releases\/devel\/latest\.json/);
+  assert.match(source, /\/releases\/2\.0-devel\.json/);
+  assert.match(source, /2\.0 development build is not published/);
+});

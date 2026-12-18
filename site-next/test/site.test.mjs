@@ -64,14 +64,23 @@ test('page scripts use no jQuery APIs removed in jQuery 4', async () => {
 });
 
 test('Pages Functions reuse the handlers of the current site', async () => {
-  const fns = ['functions/releases/stable.json.js', 'functions/releases/devel.json.js', 'functions/activity.json.js', 'functions/apps/netspider/releases.json.js'];
+  const fns = ['functions/releases/stable.json.js', 'functions/releases/devel.json.js', 'functions/releases/2.0-devel.json.js', 'functions/activity.json.js', 'functions/apps/netspider/releases.json.js'];
   for (const fn of fns) {
     const mod = await import(new URL(`../${fn}`, import.meta.url));
     assert.equal(typeof mod.onRequest, 'function', fn);
     assert.match(await read(fn), /\.\.\/lib\//, fn);
   }
   const routes = JSON.parse(await read('public/_routes.json'));
-  assert.deepEqual(routes.include.sort(), ['/activity.json', '/apps/netspider/releases.json', '/releases/devel.json', '/releases/stable.json']);
+  assert.deepEqual(routes.include.sort(), ['/activity.json', '/apps/netspider/releases.json', '/releases/2.0-devel.json', '/releases/devel.json', '/releases/stable.json']);
+});
+
+test('the 2.0 page is in the nav, reads the live build and the download page points at it', async () => {
+  const page = await read('src/pages/2.0.astro');
+  assert.match(page, /id="v2-download"/);
+  assert.match(page, /v2-download\.js/);
+  assert.match(await read('src/scripts/v2-download.js'), /\/releases\/2\.0-devel\.json/);
+  assert.match(await read('src/components/Nav.astro'), /href="\/2\.0\/"/);
+  assert.match(await read('src/pages/download.astro'), /href="\/2\.0\/#download"/);
 });
 
 test('the compare page exists, is in the nav and footer, and every product cites a source', async () => {

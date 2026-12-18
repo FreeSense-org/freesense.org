@@ -14,20 +14,21 @@ export interface NewsPost {
 
 export const news: NewsPost[] = [
   {
-    slug: 'freesense-1-1-20',
-    date: 'RELEASE_DATE',
+    slug: 'freesense-1-1-21',
+    date: '2026-12-18',
     tag: 'Security',
-    title: 'FreeSense 1.1.20: security release',
+    title: 'FreeSense 1.1.21: security release',
     summary:
-      'A Stable security release that supersedes 1.1.12. It fixes the problems found in our security review of December 2026 and brings PHP 8.5.13, nginx, Unbound, FreeRADIUS and a newer FreeBSD base. Update promptly; check RADIUS VPN rules, OpenVPN OCSP, SNMP and ACME afterwards.',
-    link: { href: 'https://docs.freesense.org/releases/1.1.20/', label: 'Read the release notes' },
+      'A Stable security release that supersedes 1.1.12. It fixes the problems found in our security review of December 2026 and brings PHP 8.5.14, nginx, Unbound, FreeRADIUS and a newer FreeBSD base. Update promptly; check RADIUS VPN rules, OpenVPN OCSP, SNMP and ACME afterwards.',
+    link: { href: 'https://docs.freesense.org/releases/1.1.21/', label: 'Read the release notes' },
     body: `
-      <p><strong>FreeSense 1.1.20</strong> is a Stable security release that supersedes 1.1.12. It carries the fixes
+      <p><strong>FreeSense 1.1.21</strong> is a Stable security release that supersedes 1.1.12. It carries the fixes
       from an internal security review of FreeSense 1.1 and 1.2 in December 2026, the security batches prepared since
       1.1.12, and updated third-party software. The review found no way for someone without a login to take over the
       firewall, but several fixes matter for common setups. <strong>Update promptly.</strong></p>
-      <p>1.1.13 to 1.1.19 were never released: those candidates were cancelled before publication and their numbers
-      are not reused. Systems go straight from 1.1.12 to 1.1.20. 1.1.12 is not
+      <p>1.1.13 to 1.1.20 were never released: those candidates were cancelled or replaced before publication and their numbers
+      are not reused. 1.1.20 passed its upgrade test but was replaced so that this release carries PHP 8.5.14, published
+      the day before, and two fixes found in that test. Systems go straight from 1.1.12 to 1.1.21. 1.1.12 is not
       withdrawn, but it does not have these fixes.</p>
 
       <h2>Who should update</h2>
@@ -50,8 +51,8 @@ export const news: NewsPost[] = [
         firewall itself and its own LAN-side pages; that is now blocked. A captive portal voucher could be counted
         again and again for unlimited time; it now counts once per login. FreeRADIUS 3.2.11 fixes a critical flaw in
         EAP-TTLS that needed no login.</li>
-        <li><strong>Third-party software.</strong> PHP 8.5.13 (the PHP security release of 19 November, with fixes for
-        remote code execution and PHP-FPM problems), nginx 1.30.9, Unbound 1.26.3, Symfony 8.2.2, Expat 2.10,
+        <li><strong>Third-party software.</strong> PHP 8.5.14 (the PHP security release of 17 December, which also includes
+        the fixes of 8.5.13 for remote code execution and PHP-FPM problems), nginx 1.30.9, Unbound 1.26.3, Symfony 8.2.2, Expat 2.10,
         phpseclib, Suricata 8.0.8 and HAProxy 3.4.9. On arm64, strongSwan 6.2.0, OpenVPN 2.7.10 and syslog-ng 4.13.0
         catch up with amd64. The newer FreeBSD 16 snapshot includes the FreeBSD advisories up to FreeBSD-SA-26:104.</li>
         <li><strong>Script in an administrator's browser.</strong> The HAProxy statistics page and the Suricata alert
@@ -91,6 +92,11 @@ export const news: NewsPost[] = [
         <li><strong>OpenVPN client export:</strong> the Windows installers are 2.7.10 and need Windows 10 or later; the
         old 2.4.12 installers for Windows 7 and 8 are gone. Configuration files for older clients can still be
         exported.</li>
+        <li><strong>1.1 firewalls that offer a Development version:</strong> a firewall on which no update channel was
+        ever saved (for example one installed from a cloud image) followed the Development channel. If System &rarr;
+        Update offers a <code>1.2.0-DEVELOPMENT</code> version although you never chose Development, select Stable under
+        System &rarr; Update &rarr; Update Settings, save, and then update. From 1.1.21 such a firewall stays on Stable by
+        itself.</li>
         <li><strong>FreeRADIUS:</strong> 3.2.11 no longer supports Microsoft Statement of Health (SoH), so that EAP
         setting was removed.</li>
         <li><strong>Also check:</strong> HTTPS alias feeds served with a private certificate authority, and limited users
@@ -104,17 +110,18 @@ export const news: NewsPost[] = [
       System &rarr; Update, and afterwards update the Optional Packages in System &rarr; Package Manager &rarr; Installed
       Packages, because many of the fixes are in packages. Systems on 1.1.1 to 1.1.4 need
       <a href="https://docs.freesense.org/releases/previous-1.1/#before-you-update-from-111-to-114-in-119">one console command</a>
-      first. UPGRADE_TEST_RESULT It is available
+      first. We tested the update from 1.1.12 with Optional Packages installed. It is available
       for amd64 and as the generic arm64 UEFI installer.</p>
 
       <h2>Development and 1.0</h2>
-      <p><strong>Development 1.2</strong> already has these fixes in build 1.2.0-dev.20261216.1797490240; syslog-ng
-      4.13.0 on arm64 follows in a later nightly build. It also fixes problems in FreeSense Fleet that only exist on
+      <p><strong>Development 1.2</strong> already has the security review fixes in build 1.2.0-dev.20261216.1797490240;
+      PHP 8.5.14 follows in the nightly build of 19 December, and syslog-ng 4.13.0 on arm64 in a later nightly
+      build. It also fixes problems in FreeSense Fleet that only exist on
       1.2. Development is experimental and unsupported. <strong>FreeSense 1.0</strong> is frozen and receives no fix:
       upgrade to 1.1 (the upgrade is one-way, so read
       <a href="https://docs.freesense.org/guides/upgrading-from-1.0/">Upgrading from 1.0</a> first).</p>
-      <p><a href="/download">Download FreeSense 1.1.20</a> or read the
-      <a href="https://docs.freesense.org/releases/1.1.20/">full release notes</a>.</p>
+      <p><a href="/download">Download FreeSense 1.1.21</a> or read the
+      <a href="https://docs.freesense.org/releases/1.1.21/">full release notes</a>.</p>
     `,
   },
   {

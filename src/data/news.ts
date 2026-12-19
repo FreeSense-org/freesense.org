@@ -66,6 +66,10 @@ export const news: NewsPost[] = [
       <a href="/news/freesense-1-1-21/">1.1.21</a>. Development 1.2 keeps its nightly builds. Both are built and
       published exactly as before.</p>
 
+      <h2>Documentation</h2>
+      <p>The <a href="https://docs.freesense.org/2.0/">FreeSense 2.0 documentation</a> explains how to download,
+      verify and install a build, how to use the cloud images, and what works today.</p>
+
       <h2>Tell us what you find</h2>
       <p>Report problems with the build ID from the 2.0 page as an issue on
       <a href="https://github.com/FreeSense-org/freesense/issues">GitHub</a>. Security problems go to the

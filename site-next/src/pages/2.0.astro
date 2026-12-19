@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GITHUB, SECURITY } from '../data/site';
+import { DOCS, GITHUB, SECURITY } from '../data/site';
 
 const changes = [
   { tag: 'Core', title: 'A new core, our own code', body: 'The system code is rewritten as focused classes with strict types on PHP 8.6. It keeps the behaviour, settings and much of the look of FreeSense 1.2, but every part is code we wrote and can explain.' },
@@ -36,6 +36,7 @@ const steps = [
       <div class="hero-ctas reveal d3">
         <a class="btn-pill btn-grad" href="#download">Download the newest build</a>
         <a class="btn-pill btn-ghost" href="/news/freesense-2-0-development/">Read the announcement</a>
+        <a class="btn-pill btn-ghost" href={`${DOCS}/2.0/`}>Read the 2.0 docs</a>
       </div>
       <div class="hero-meta reveal d3">
         <span><b>2.0 dev</b>Experimental &middot; amd64</span>

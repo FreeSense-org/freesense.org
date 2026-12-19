@@ -15,7 +15,7 @@ export interface NewsPost {
 export const news: NewsPost[] = [
   {
     slug: 'freesense-2-0-development',
-    date: '2026-12-18',
+    date: '2026-12-19',
     tag: 'Development',
     title: 'FreeSense 2.0 Development: the next FreeSense, built in the open',
     summary:

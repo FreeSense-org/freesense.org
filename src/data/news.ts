@@ -14,6 +14,54 @@ export interface NewsPost {
 
 export const news: NewsPost[] = [
   {
+    slug: 'freesense-1-1-22',
+    date: 'RELEASE_DATE',
+    tag: 'Security',
+    title: 'FreeSense 1.1.22: Threat Shield keeps its firewall rules',
+    summary:
+      'A Stable release that supersedes 1.1.21. An update of the Threat Shield package could switch off its firewall rules without a clear message; 1.1.22 fixes that and restores the rules on affected systems. It also has two WebUI security fixes and a batch of form fixes.',
+    link: { href: 'https://docs.freesense.org/releases/1.1.22/', label: 'Read the release notes' },
+    body: `
+      <p><strong>FreeSense 1.1.22</strong> supersedes 1.1.21. If you use the Threat Shield package,
+      <strong>update promptly</strong>. 1.1.21 is not withdrawn, and systems without Threat Shield can update at their
+      next convenient moment.</p>
+
+      <h2>Threat Shield could lose its firewall rules</h2>
+      <p>On 1.1.12 and 1.1.21, updating or reinstalling the Threat Shield package removed the entry that makes the
+      firewall ask it for rules. Country blocking, IP threat lists, DNS anti-bypass and inbound protection were then
+      off, although their settings still showed them as on. DNS filtering and your own firewall rules kept working.</p>
+      <p>1.1.22 fixes the cause, and the rules come back with the update. Afterwards open Status &rarr; Threat Shield
+      Status and select the health pill: <strong>Firewall rules</strong> must be OK.</p>
+
+      <h2>Also fixed</h2>
+      <ul>
+        <li><strong>Unattended sessions.</strong> Pages that refresh by themselves no longer keep a WebUI session signed
+        in past its timeout. A status page on a wall screen now signs out too.</li>
+        <li><strong>Submitted values</strong> are no longer repeated unescaped in the scripts of WebUI pages.</li>
+        <li><strong>Reboot now?</strong> after a settings change really restarts the firewall. Before, the page counted
+        down to a restart that never came.</li>
+        <li><strong>Certificate revocation lists:</strong> removing an entry revoked by serial number removes the chosen
+        one.</li>
+        <li><strong>Command Prompt:</strong> refreshing the page no longer runs the last command again.</li>
+        <li><strong>Threat Shield</strong> saves faster, shows its steps, and no longer restarts DNS for country or IP
+        list changes.</li>
+        <li><strong>Forms</strong> for IPsec, OpenVPN clients, NTP, virtual IPs, DHCP and the setup wizard keep what you
+        entered and act on the right row.</li>
+      </ul>
+
+      <h2>How to update</h2>
+      <p>Export a configuration backup, then update from System &rarr; Update. The firewall restarts. On releases older
+      than 1.1.21, first choose <strong>FreeSense 1.1 Stable</strong> under System &rarr; Update &rarr; Update Settings
+      and save; otherwise the update can go to the 1.2 Development version. Systems on 1.1.1 to 1.1.4 need
+      <a href="https://docs.freesense.org/releases/previous-1.1/#before-you-update-from-111-to-114-in-119">one console command</a>
+      first.</p>
+      <p>We tested the update from 1.1.21 with Threat Shield installed, both with its rules loaded and with its rules
+      lost. The release is available for amd64 and as the generic arm64 UEFI installer.</p>
+      <p><a href="/download">Download FreeSense 1.1.22</a> or read the
+      <a href="https://docs.freesense.org/releases/1.1.22/">full release notes</a>.</p>
+    `,
+  },
+  {
     slug: 'freesense-2-0-development',
     date: '2026-12-19',
     tag: 'Development',

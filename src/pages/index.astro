@@ -13,8 +13,8 @@ const slides: Slide[] = [
   {
     id: 'stable', label: 'Taking shape', theme: 'coral', eyebrow: 'A young project · now on a Stable path',
     title: 'A new firewall,', accent: 'taking shape.',
-    body: 'FreeSense is a young open-source firewall built in public on FreeBSD. It now has a real Stable release path: signed, upgrade-tested patch releases. The latest, 1.1.21, is a security release with fixes for VPN access rules, several packages and local accounts.',
-    href: '/download', cta: 'Get FreeSense Stable', secondary: { href: '/news/freesense-1-1-21', label: "What's in 1.1.21" }, visual: 'stable',
+    body: 'FreeSense is a young open-source firewall built in public on FreeBSD. It now has a real Stable release path: signed, upgrade-tested patch releases. The latest, 1.1.22, keeps the Threat Shield firewall rules active after a package update and fixes two WebUI security issues.',
+    href: '/download', cta: 'Get FreeSense Stable', secondary: { href: '/news/freesense-1-1-22', label: "What's in 1.1.22" }, visual: 'stable',
   },
   {
     id: 'devel', label: 'Live development', theme: 'green', eyebrow: 'Development 1.2 · built in public',
@@ -153,7 +153,7 @@ const latestNews = news.slice(0, 3);
       <div class="wn-actions">
         <a href={DOCS + '/releases/whats-new-1.1/'} class="btn btn-primary">Tour what's new</a>
         <a href={DOCS + '/guides/upgrading-from-1.0/'} class="btn btn-ghost">Upgrade from 1.0</a>
-        <a href={DOCS + '/releases/1.1.21/'} class="wn-link">Release notes 1.1.21 →</a>
+        <a href={DOCS + '/releases/1.1.22/'} class="wn-link">Release notes 1.1.22 →</a>
       </div>
     </div>
   </section>

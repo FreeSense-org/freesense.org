@@ -15,7 +15,7 @@ export interface NewsPost {
 export const news: NewsPost[] = [
   {
     slug: 'freesense-1-1-22',
-    date: 'RELEASE_DATE',
+    date: '2026-12-24',
     tag: 'Security',
     title: 'FreeSense 1.1.22: Threat Shield keeps its firewall rules',
     summary:
